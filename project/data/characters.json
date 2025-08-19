@@ -1,0 +1,26 @@
+{
+  "entities": [
+    {
+      "id": "A",
+      "name": "사서",
+      "team": "ally",
+      "hp_max": 45,
+      "stagger_max": 30,
+      "light_max": 4,
+      "speed_dice_count": 2,
+      "resist": { "slash": 1.0, "pierce": 1.0, "blunt": 1.0 },
+      "deck": ["slash_basic", "guard_basic", "focus"]
+    },
+    {
+      "id": "B",
+      "name": "침입자",
+      "team": "enemy",
+      "hp_max": 42,
+      "stagger_max": 28,
+      "light_max": 4,
+      "speed_dice_count": 2,
+      "resist": { "slash": 1.0, "pierce": 1.0, "blunt": 1.0 },
+      "deck": ["slash_basic", "guard_basic", "focus"]
+    }
+  ]
+}
