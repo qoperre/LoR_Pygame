@@ -3,18 +3,24 @@ from typing import List, Dict, Any, Optional, Tuple
 from .themes import COLORS, SIZES
 
 class TimelineView:
-    def __init__(self, font: pygame.font.Font):
+    """
+    중앙 레일에 아군/적군 슬롯 칩을 빠른 순 정렬로 배치.
+    - 카드 드롭 대상: '아군 슬롯'
+    - 타깃 선택: '적 슬롯' 클릭 (선택된 아군 슬롯이 있을 때)
+    """
+    def __init__(self, font: pygame.font.Font, skin=None):
         self.font = font
+        self.skin = skin
         self.rect = pygame.Rect(0, 0, 100, 100)
-        self.slots: List[Dict[str, Any]] = []
+        self.slots: List[Dict[str, Any]] = []  # [{slot_id, owner_id, team, speed, card_name?, target_ref?}]
         self.slot_rects: Dict[str, pygame.Rect] = {}
-        self.selected_slot_id: Optional[str] = None
+        self.selected_slot_id: Optional[str] = None   # 타깃 대기 중인 내 슬롯
         self.hover_ally_slot: Optional[str] = None
         self.hover_enemy_slot: Optional[str] = None
-        # ↓ 현재 드래그 카드 코스트/보유 라이트
+        # 드래그 카드 코스트/보유 라이트
         self.current_drag_cost: Optional[int] = None
         self.current_owner_light: Optional[int] = None
-        # ↓ 거부 플래시
+        # 거부 플래시
         self._reject_slot_id: Optional[str] = None
         self._reject_until_ms: int = 0
 
@@ -74,27 +80,34 @@ class TimelineView:
         now = pygame.time.get_ticks()
         reject_id = self._reject_slot_id if now < self._reject_until_ms else None
 
+        chip_ally = self.skin.chip_ally if self.skin else None
+        chip_enemy = self.skin.chip_enemy if self.skin else None
+
         for s in self.slots:
             r = self.slot_rects[s["slot_id"]]
-            base = COLORS["slot_me"] if s["team"] == "ally" else COLORS["slot_enemy"]
-
-            # 선택/호버 시 색상 보정
             if s["team"] == "ally":
-                if s["slot_id"] == self.selected_slot_id:
-                    base = (base[0], min(255, base[1]+40), min(255, base[2]+40))
-                elif s["slot_id"] == self.hover_ally_slot:
-                    # 코스트 불가 시 빨간 오버레이
-                    if self.current_drag_cost is not None and self.current_owner_light is not None:
-                        if self.current_owner_light < self.current_drag_cost:
-                            base = (220, 60, 60)  # 붉은 경고
+                if chip_ally:
+                    surf.blit(pygame.transform.smoothscale(chip_ally, r.size), r.topleft)
+                else:
+                    base = COLORS["slot_me"]
+                    if s["slot_id"] == self.selected_slot_id:
+                        base = (base[0], min(255, base[1]+40), min(255, base[2]+40))
+                    elif s["slot_id"] == self.hover_ally_slot:
+                        # 코스트 불가 시 붉은 경고
+                        if self.current_drag_cost is not None and self.current_owner_light is not None and self.current_owner_light < self.current_drag_cost:
+                            base = (220, 60, 60)
                         else:
                             base = (min(255, base[0]+20), min(255, base[1]+20), min(255, base[2]+20))
+                    pygame.draw.rect(surf, base, r, border_radius=6)
             else:
-                if s["slot_id"] == self.hover_enemy_slot and self.selected_slot_id:
-                    base = (min(255, base[0]+40), base[1], base[2])
+                if chip_enemy:
+                    surf.blit(pygame.transform.smoothscale(chip_enemy, r.size), r.topleft)
+                else:
+                    base = COLORS["slot_enemy"]
+                    if s["slot_id"] == self.hover_enemy_slot and self.selected_slot_id:
+                        base = (min(255, base[0]+40), base[1], base[2])
+                    pygame.draw.rect(surf, base, r, border_radius=6)
 
-            pygame.draw.rect(surf, base, r, border_radius=6)
-            # 거부 플래시(붉은 테두리)
             if reject_id == s["slot_id"]:
                 pygame.draw.rect(surf, (255, 60, 60), r, width=3, border_radius=6)
 

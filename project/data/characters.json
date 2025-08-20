@@ -9,7 +9,8 @@
       "light_max": 4,
       "speed_dice_count": 2,
       "resist": { "slash": 1.0, "pierce": 1.0, "blunt": 1.0 },
-      "deck": ["slash_basic", "guard_basic", "focus"]
+      "deck": ["slash_basic", "guard_basic", "focus"],
+      "portrait": "assets/images/portrait_A.png"
     },
     {
       "id": "B",
@@ -20,7 +21,8 @@
       "light_max": 4,
       "speed_dice_count": 2,
       "resist": { "slash": 1.0, "pierce": 1.0, "blunt": 1.0 },
-      "deck": ["slash_basic", "guard_basic", "focus"]
+      "deck": ["slash_basic", "guard_basic", "focus"],
+      "portrait": "assets/images/portrait_B.png"
     }
   ]
 }

@@ -54,6 +54,7 @@ class Entity:
     hand: Hand
     discard: Pile
     exhaust: Pile
+    portrait: str | None = None 
     hp: int = 0
     stagger: int = 0
     light: int = 0

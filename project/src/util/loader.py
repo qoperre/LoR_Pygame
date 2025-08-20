@@ -25,7 +25,8 @@ def load_characters(path: str, cards: dict[str, Card]) -> Tuple[list[Entity], li
             hp_max=e["hp_max"], stagger_max=e["stagger_max"],
             light_max=e["light_max"], speed_dice_count=e["speed_dice_count"],
             resist=e["resist"],
-            deck=Deck(deck_refs[:]), hand=Hand([]), discard=Pile([]), exhaust=Pile([])
+            deck=Deck(deck_refs[:]), hand=Hand([]), discard=Pile([]), exhaust=Pile([]),
+            portrait=e.get("portrait")
         )
         if e["team"] == "ally": allies.append(ent)
         else: enemies.append(ent)
